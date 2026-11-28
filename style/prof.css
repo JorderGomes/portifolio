@@ -1,0 +1,21 @@
+/* Estilos base para garantir a consistência e o scroll suave */
+body {
+    font-family: 'Inter', sans-serif;
+    background-color: #1e293b;
+    color: #f1f5f9;
+}
+
+/* Classes para scroll suave com offset para o navbar fixo */
+.section-padding {
+    padding-top: 5rem;
+    padding-bottom: 5rem;
+}
+
+/* Ajuste do scroll para navbar fixo */
+.scroll-offset::before {
+    content: "";
+    display: block;
+    height: 4rem;
+    /* Altura do nav */
+    margin: -4rem 0 0;
+}

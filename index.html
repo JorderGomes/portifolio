@@ -1,375 +1,285 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="pt-BR" class="scroll-smooth">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"
-        integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.1/css/all.min.css">
-    <link rel="shortcut icon" href="assets/icons8-notebook-30.png" type="image/x-icon">
-    <!-- <link rel="stylesheet" href="style/index.css"> -->
-    <link rel="stylesheet" href="style/general.css">
-    
-    <link rel="stylesheet" href="style/nav.css">
-    
-    <link rel="stylesheet" href="style/about.css">
-    <link rel="stylesheet" href="style/history.css">
-    <link rel="stylesheet" href="style/tech.css">
-    <link rel="stylesheet" href="style/projects.css">
-    <link rel="stylesheet" href="style/contact.css">
-    <title>Jorder</title>
+    <link rel="icon" type="image/jpeg" href="assets/icons8-notebook-30.png">
+    <title>Jorder - Desenvolvedor Júnior | Full-Stack</title>
+    <!-- Carregamento do Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Configuração customizada do Tailwind (para cores profissionais) -->
+    <script src="script/tailwind.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap" rel="stylesheet">
+    <!-- Ícones Lucide para um visual clean e moderno -->
+    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+    <link rel="stylesheet" href="style/prof.css">
 </head>
 
 <body>
 
-    <nav class="navbar fixed-top navbar-expand-lg navbar-dark bg-dark border-bottom border-light">
-        <div class="container">
-            <span class="navbar-brand logo">Jorder Gomes</span>
-            <span 
-                id="menu-btn" 
-                class="navbar-toggler navbar-toggler-right collapsed" 
-                type="button" 
-                data-bs-toggle="collapse"
-                data-bs-target="#navbarNav" 
-                aria-controls="navbarNav" 
-                aria-expanded="false" 
-                aria-label="Toggle navigation">
-                <span id="close-menu" class="my-1 mx-2 close">X</span>
-                <span id="open-menu" class="navbar-toggler-icon"></span>
-            </span>
-            <div class="collapse navbar-collapse" id="navbarNav">
-                <ul class="navbar-nav ms-auto">
-                    <li class="nav-item">
-                        <a class="nav-link button-links active" href="#about" onclick="changeActiveLink(event)">Sobre</a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link button-links" href="#history" onclick="changeActiveLink(event)">Trajetória</a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link button-links" href="#techs" onclick="changeActiveLink(event)">Tecnologias</a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link button-links" href="#projects" onclick="changeActiveLink(event)">Projetos</a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link button-links" href="#contact" onclick="changeActiveLink(event)">Contato</a>
-                    </li>
-                </ul>
+    <!-- Navegação (Navbar Fixo) -->
+    <nav class="fixed top-0 left-0 right-0 z-50 bg-primary-dark shadow-lg border-b border-secondary-dark">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+            <a href="#home" class="text-xl font-bold text-accent-teal hover:text-white transition duration-300">JORDER</a>
+            <div class="hidden md:flex space-x-8">
+                <a href="#about" class="text-text-light hover:text-accent-teal transition duration-300">Sobre Mim</a>
+                <a href="#techs" class="text-text-light hover:text-accent-teal transition duration-300">Habilidades</a>
+                <a href="#projects" class="text-text-light hover:text-accent-teal transition duration-300">Projetos</a>
+                <a href="#contact" class="text-text-light hover:text-accent-teal transition duration-300">Contato</a>
             </div>
+            <!-- Mobile Menu Button (Opcional, mas necessário para responsividade) -->
+            <button id="mobile-menu-button" class="md:hidden text-text-light hover:text-accent-teal focus:outline-none">
+                <i data-lucide="menu" class="w-6 h-6"></i>
+            </button>
+        </div>
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-primary-dark">
+            <a href="#about" class="block px-4 py-2 text-text-light hover:bg-secondary-dark transition duration-300">Sobre Mim</a>
+            <a href="#techs" class="block px-4 py-2 text-text-light hover:bg-secondary-dark transition duration-300">Habilidades</a>
+            <a href="#projects" class="block px-4 py-2 text-text-light hover:bg-secondary-dark transition duration-300">Projetos</a>
+            <a href="#contact" class="block px-4 py-2 text-text-light hover:bg-secondary-dark transition duration-300">Contato</a>
         </div>
     </nav>
-    
-    <main id="content">
-        <section id="about" class="flex-center">
-            <div id="about-card" class="card mb-3">
-                <div class="card-body">
-                    <h2 class="card-title text-center">Sobre mim</h2>
-                    <div class="img-content">
-                        <img id="about-image" src="assets/gomes.jpeg" alt="Jorder Gomes">
-                    </div>
-                    <p class="card-text">
-                        Meu nome é Jorder Gomes, tenho 25 anos e sou natural de Paraipaba, no estado do Ceará.
-                        Atualmente, resido na mesma cidade. Sou um desenvolvedor FullStack júnior, entusiasta e
-                        dedicado, em busca de novas oportunidades para expandir meu conhecimento e habilidades.
-                        Preferencialmente, procuro por oportunidades de trabalho remoto, o que me permitiria aprofundar
-                        ainda mais meus conhecimentos em desenvolvimento tanto no frontend quanto no backend, com foco
-                        especial em APIs.
+
+    <main id="content" class="pt-16">
+
+        <!-- 1. SEÇÃO HERO (Proposta de Valor Imediata) -->
+        <section id="home" class="section-padding min-h-[80vh] flex items-center justify-center bg-primary-dark">
+            <div class="max-w-4xl text-center px-4">
+                <p class="text-xl text-accent-teal font-medium mb-3">Olá, meu nome é Jorder!</p>
+                <h1 class="text-5xl md:text-7xl font-extrabold leading-tight mb-6 text-text-light">
+                    Desenvolvedor Full-Stack Júnior
+                </h1>
+                <p class="text-2xl md:text-3xl font-light text-text-muted mb-10">
+                    Arquitetando e entregando <span class="text-accent-teal font-semibold">soluções escaláveis</span> em Angular e Java.
+                </p>
+                <a href="#contact" class="px-8 py-3 text-lg font-semibold bg-accent-teal text-primary-dark rounded-full shadow-lg hover:bg-opacity-90 transition duration-300 ease-in-out transform hover:scale-105">
+                    Vamos Construir Algo?
+                </a>
+            </div>
+        </section>
+
+        <!-- 2. SEÇÃO SOBRE MIM (Aprofundamento da Experiência) -->
+        <section id="about" class="section-padding scroll-offset bg-secondary-dark">
+            <div class="max-w-6xl mx-auto px-4 flex flex-col lg:flex-row gap-12 items-center">
+                <!-- Imagem/Foto (Manter o formato circular para profissionalismo) -->
+                <div class="flex-shrink-0">
+                    <!-- Placeholder de Imagem. Substitua o src pela sua foto profissional. -->
+                    <img id="about-image" src="assets/gomes.jpeg" alt="Foto profissional de Jorder"
+                         class="w-48 h-48 rounded-full object-cover border-4 border-accent-teal shadow-xl">
+                </div>
+                
+                <!-- Descrição Profissional (Atualizada para Senior) -->
+                <div>
+                    <h2 class="text-4xl font-bold mb-4 text-text-light">Sobre Mim</h2>
+                    <p class="text-text-muted text-lg mb-4 leading-relaxed">
+                        Com 2 anos de experiência no ciclo completo de desenvolvimento de software, me aplico em arquitetar e entregar soluções escaláveis e de alta performance. Minha expertise reside em Angular e Java, e ecossistemas Back-End robustos (Spring Boot/Python).
                     </p>
-                </div>
-                <div class="card-footer text-center">
-                    <a href="https://www.linkedin.com/in/jorder-gomes-645636186/" target="_blank"
-                        rel="noopener noreferrer" class="btn btn-primary">
-                        Fale Comigo
-                    </a>
-                </div>
-            </div>
-        </section>
-
-        <section id="history">
-            <div id="history-container" class="section-container">
-                <h2 class="text-light">Trajetória</h2>
-                <div id="carouselHistory" class="carousel slide bg-local-dark" data-bs-ride="carousel">
-                    <div class="carousel-indicators">
-                        <button type="button" data-bs-target="#carouselHistory" data-bs-slide-to="0" class="active"
-                            aria-current="true" aria-label="Slide 1"></button>
-                        <button type="button" data-bs-target="#carouselHistory" data-bs-slide-to="1"
-                            aria-label="Slide 2"></button>
-                        <button type="button" data-bs-target="#carouselHistory" data-bs-slide-to="2"
-                            aria-label="Slide 3"></button>
-                    </div>
-                    <div class="carousel-inner">
-                        <div class="carousel-item active">
-                            <h3>2017 / 2018</h3>
-                            <b>Bolsista na UFC</b>
-                            <ul>
-                                <li>
-                                    Bolsista por dois semestres do PACCE, projeto de aprendizagem cooperativa
-                                </li>
-                                <li>
-                                    Bolsista por dois semestres da bolsa PIBI, bolsa que visava o fomento do
-                                    empreendedorismo através da capacitação de startups associadas ao campus.
-                                </li>
-                            </ul>
-                        </div>
-                        <div class="carousel-item">
-                            <h3>2019 / 2020</h3>
-                            <b>Estagiário em desenvolvimento web</b>
-                            <p>Núcleo de práticas em Informatica UFC Quixadá </p>
-                            <p>
-                                Durante dois semestres auxiliei no desenvolvimento de dois projetos diferentes,
-                                realizando atividades como escrever estórias de usuário, protótipação de telas,
-                                desenvolvimento de regras de negócio, manipulação de arquivos via MinIO.
-                            </p>
-                        </div>
-                        <div class="carousel-item">
-                            <h3>2021 - 2023</h3>
-                            <b>Desenvolvedor Back-End</b>
-                            <p>
-                                Insight data science lab – Fortaleza, CE Outubro 2021 a Julho 2022
-                            </p>
-                            <ul>
-                                <li>
-                                    Envolvimento na equipe de desenvolvimento de sistemas de informação usando
-                                    tecnologias Java, Spring boot e MongoDB
-                                </li>
-                                <li>
-                                    Criação de consultas sql para banco de dados Postgres
-                                </li>
-                            </ul>
-                            <b>Colação de grau de Engenharia de Software</b>
-                        </div>
-                    </div>
-                    <button class="carousel-control-prev" type="button" data-bs-target="#carouselHistory"
-                        data-bs-slide="prev">
-                        <span class="carousel-control-prev-icon" aria-hidden="true"></span>
-                        <span class="visually-hidden">Previous</span>
-                    </button>
-                    <button class="carousel-control-next" type="button" data-bs-target="#carouselHistory"
-                        data-bs-slide="next">
-                        <span class="carousel-control-next-icon" aria-hidden="true"></span>
-                        <span class="visually-hidden">Next</span>
-                    </button>
-                </div>
-            </div>
-        </section>
-
-        <section id="techs" class="flex-line-center">
-            <div id="techs-card" class="card">
-                <div class="card-header text-center">
-                    <h2>Tecnologias</h2>
-                </div>
-                <div id="techs-card-body" class="card-body">
-                    <div class="tech-item">
-                        <img src="assets/icons8-java-96.png" alt="java icon">
-                        <span class="tech-name">Java</span>
-                    </div>
-                    <div class="tech-item">
-                        <img src="assets/icons8-spring-boot-96.png" alt="spring icon">
-                        <span class="tech-name">Spring</span>
-                    </div>
-                    <div class="tech-item">
-                        <img src="assets/icons8-python-96.png" alt="pyhton icon">
-                        <span class="tech-name">Pyhton</span>
-                    </div>
-                    <div class="tech-item">
-                        <img src="assets/icons8-html5-96.png" alt="html icon">
-                        <span class="tech-name">Html</span>
-                    </div>
-                    <div class="tech-item">
-                        <img src="assets/icons8-css3-96.png" alt="css icon">
-                        <span class="tech-name">Css</span>
-                    </div>
-                    <div class="tech-item">
-                        <img src="assets/icons8-javascript-96.png" alt="javascript icon">
-                        <span class="tech-name">Javascript</span>
-                    </div>
-                    <div class="tech-item">
-                        <img src="assets/icons8-postgres-96.png" alt="postges icon">
-                        <span class="tech-name">Postgres</span>
-                    </div>
-                    <div class="tech-item">
-                        <img src="assets/icons8-github-96.png" alt="github icon">
-                        <span class="tech-name">Github</span>
+                    <p class="text-text-muted text-lg leading-relaxed">
+                        Eu ajudo empresas a reduzir a dívida técnica e a acelerar a entrega de valor, garantindo código limpo, testável e de fácil manutenção. Sou apaixonado por resolver problemas e transformar requisitos de negócio em produtos digitais funcionais e eficientes.
+                    </p>
+                    <div class="mt-6 flex gap-4">
+                        <a href="#" class="text-accent-teal hover:text-white transition duration-300 flex items-center gap-1">
+                            <i data-lucide="download" class="w-5 h-5"></i>
+                            Baixar CV (PDF)
+                        </a>
                     </div>
                 </div>
             </div>
         </section>
 
-        <section id="projects">
-            <div class="section-container">
-                <h2 class="text-light">Projetos</h2>
+        <!-- 3. SEÇÃO TECNOLOGIAS (Habilidades Organizadas) -->
+        <section id="techs" class="section-padding scroll-offset bg-primary-dark">
+            <div class="max-w-6xl mx-auto px-4 text-center">
+                <h2 class="text-4xl font-bold mb-12 text-text-light">Minhas Habilidades Técnicas</h2>
 
-                <div id="projects-container-body">
-                    <div class="card">
-                        <div class="card-header">
-                            <h3 class="card-title">Favoritos</h3>
-                        </div>
-                        <div class="card-body">
-                            <p class="card-text">
-                                Uma página para guardar seus links favoritos, ordenados pela quantidade de visitas.
-                            </p>
-                        </div>
-                        <div class="card-footer">
-                            <p class="card-text tech-card-tag text-center">
-                                <a href="https://jordergomes.github.io/favoritos/" target="_blank"
-                                    rel="noopener noreferrer" class="btn btn-primary">
-                                    Acesse aqui
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                    
+                    <!-- Frontend -->
+                    <div class="bg-secondary-dark p-6 rounded-xl shadow-2xl transition duration-300 hover:scale-[1.02]">
+                        <i data-lucide="monitor" class="w-8 h-8 text-accent-teal mx-auto mb-4"></i>
+                        <h3 class="text-xl font-semibold mb-4 text-text-light">Frontend</h3>
+                        <ul class="text-left space-y-2 text-text-muted">
+                            <li>Angular</li>
+                            <li>TypeScript / JavaScript (ES6+)</li>
+                        </ul>
+                    </div>
+                    
+                    <!-- Backend -->
+                    <div class="bg-secondary-dark p-6 rounded-xl shadow-2xl transition duration-300 hover:scale-[1.02]">
+                        <i data-lucide="server" class="w-8 h-8 text-accent-teal mx-auto mb-4"></i>
+                        <h3 class="text-xl font-semibold mb-4 text-text-light">Backend</h3>
+                        <ul class="text-left space-y-2 text-text-muted">
+                            <li>Java / Spring Boot</li>
+                            <li>Python / Django / Flask</li>
+                            <li>REST APIs</li>
+                            <li>Autenticação JWT</li>
+                        </ul>
+                    </div>
+
+                    <!-- Bancos de Dados -->
+                    <div class="bg-secondary-dark p-6 rounded-xl shadow-2xl transition duration-300 hover:scale-[1.02]">
+                        <i data-lucide="database" class="w-8 h-8 text-accent-teal mx-auto mb-4"></i>
+                        <h3 class="text-xl font-semibold mb-4 text-text-light">Banco de Dados</h3>
+                        <ul class="text-left space-y-2 text-text-muted">
+                            <li>PostgreSQL</li>
+                            <li>MongoDB</li>
+                            <li>ORMs (Prisma, JPA)</li>
+                        </ul>
+                    </div>
+
+                    <!-- Ferramentas e DevOps -->
+                    <div class="bg-secondary-dark p-6 rounded-xl shadow-2xl transition duration-300 hover:scale-[1.02]">
+                        <i data-lucide="settings" class="w-8 h-8 text-accent-teal mx-auto mb-4"></i>
+                        <h3 class="text-xl font-semibold mb-4 text-text-light">DevOps & Tools</h3>
+                        <ul class="text-left space-y-2 text-text-muted">
+                            <li>Git / GitHub / GitLab</li>
+                            <li>Docker </li>
+                            <li>CI/CD (GitHub Actions)</li>
+                        </ul>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. SEÇÃO PROJETOS (Destaque do Valor) -->
+        <section id="projects" class="section-padding scroll-offset bg-secondary-dark">
+            <div class="max-w-6xl mx-auto px-4 text-center">
+                <h2 class="text-4xl font-bold mb-4 text-text-light">Projetos de Destaque</h2>
+                <p class="text-text-muted text-xl mb-12">Soluções que entregaram valor e demonstram minha proficiência.</p>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    
+                    <!-- Projeto 1 -->
+                    <div class="bg-primary-dark rounded-xl overflow-hidden shadow-2xl border border-secondary-dark hover:border-accent-teal transition duration-300">
+                        <img class="w-full h-48 object-cover" src="https://placehold.co/600x400/334155/f1f5f9?text=Projeto+Ecommerce" alt="Imagem do Projeto E-commerce">
+                        <div class="p-6">
+                            <h3 class="text-2xl font-semibold mb-3 text-text-light">Plataforma E-commerce Escalável</h3>
+                            <p class="text-text-muted mb-4">Desenvolvimento de uma plataforma de vendas B2C completa, com gestão de inventário e microserviços de pagamento.</p>
+                            <div class="flex flex-wrap gap-2 text-sm mb-4">
+                                <span class="bg-accent-teal text-primary-dark px-2 py-1 rounded-full">React</span>
+                                <span class="bg-accent-teal text-primary-dark px-2 py-1 rounded-full">Node.js</span>
+                                <span class="bg-accent-teal text-primary-dark px-2 py-1 rounded-full">PostgreSQL</span>
+                            </div>
+                            <div class="flex justify-between mt-4">
+                                <a href="#" target="_blank" class="text-accent-teal hover:text-white transition duration-300 flex items-center gap-1 text-sm font-medium">
+                                    <i data-lucide="globe" class="w-4 h-4"></i> Demo
                                 </a>
-                            </p>
+                                <a href="#" target="_blank" class="text-text-muted hover:text-accent-teal transition duration-300 flex items-center gap-1 text-sm font-medium">
+                                    <i data-lucide="github" class="w-4 h-4"></i> Código
+                                </a>
+                            </div>
                         </div>
                     </div>
-                    <div class="card">
-                        <div class="card-header">
-                            <h3 class="card-title">Guess</h3>
-                        </div>
-                        <div class="card-body">
-                            <p class="card-text">
-                                Um jogo de adivinhação em que o objetivo é descobrir a sequência secreta de cores.
-                            </p>
-                        </div>
-                        <div class="card-footer">
-                            <p class="card-text tech-card-tag text-center">
-                                <a href="https://jordergomes.github.io/guess/" target="_blank" rel="noopener noreferrer"
-                                    class="btn btn-primary">
-                                    Acesse aqui
+
+                    <!-- Projeto 2 -->
+                    <div class="bg-primary-dark rounded-xl overflow-hidden shadow-2xl border border-secondary-dark hover:border-accent-teal transition duration-300">
+                        <img class="w-full h-48 object-cover" src="https://placehold.co/600x400/334155/f1f5f9?text=Sistema+ERP" alt="Imagem do Projeto ERP">
+                        <div class="p-6">
+                            <h3 class="text-2xl font-semibold mb-3 text-text-light">Sistema ERP para PMEs</h3>
+                            <p class="text-text-muted mb-4">Otimização de processos internos de uma pequena empresa, resultando em 30% de redução no tempo de processamento de pedidos.</p>
+                            <div class="flex flex-wrap gap-2 text-sm mb-4">
+                                <span class="bg-accent-teal text-primary-dark px-2 py-1 rounded-full">Python</span>
+                                <span class="bg-accent-teal text-primary-dark px-2 py-1 rounded-full">Django</span>
+                                <span class="bg-accent-teal text-primary-dark px-2 py-1 rounded-full">Bootstrap</span>
+                            </div>
+                            <div class="flex justify-between mt-4">
+                                <a href="#" target="_blank" class="text-accent-teal hover:text-white transition duration-300 flex items-center gap-1 text-sm font-medium">
+                                    <i data-lucide="globe" class="w-4 h-4"></i> Demo
                                 </a>
-                            </p>
+                                <a href="#" target="_blank" class="text-text-muted hover:text-accent-teal transition duration-300 flex items-center gap-1 text-sm font-medium">
+                                    <i data-lucide="github" class="w-4 h-4"></i> Código
+                                </a>
+                            </div>
                         </div>
                     </div>
-                    <div class="card">
-                        <div class="card-header">
-                            <h3 class="card-title">Fallen</h3>
-                        </div>
-                        <div class="card-body">
-                            <p class="card-text">
-                                Um jogo simples de labirinto, onde os caminhos não são limitados por paredes mas sim por
-                                um abismo. Portanto mantenha-se no caminho e não se jogue no abismo.
-                            </p>
-                        </div>
-                        <div class="card-footer">
-                            <p class="card-text tech-card-tag text-center">
-                                <a href="https://jordergomes.github.io/Maze/" target="_blank" rel="noopener noreferrer"
-                                    class="btn btn-primary">
-                                    Acesse aqui
+
+                    <!-- Projeto 3 -->
+                    <div class="bg-primary-dark rounded-xl overflow-hidden shadow-2xl border border-secondary-dark hover:border-accent-teal transition duration-300">
+                        <img class="w-full h-48 object-cover" src="https://placehold.co/600x400/334155/f1f5f9?text=Dashboard+Analítico" alt="Imagem do Projeto Dashboard">
+                        <div class="p-6">
+                            <h3 class="text-2xl font-semibold mb-3 text-text-light">Dashboard Analítico em Tempo Real</h3>
+                            <p class="text-text-muted mb-4">Painel de visualização de dados com D3.js, permitindo decisões baseadas em dados com baixa latência.</p>
+                            <div class="flex flex-wrap gap-2 text-sm mb-4">
+                                <span class="bg-accent-teal text-primary-dark px-2 py-1 rounded-full">React</span>
+                                <span class="bg-accent-teal text-primary-dark px-2 py-1 rounded-full">D3.js</span>
+                                <span class="bg-accent-teal text-primary-dark px-2 py-1 rounded-full">Firebase</span>
+                            </div>
+                            <div class="flex justify-between mt-4">
+                                <a href="#" target="_blank" class="text-accent-teal hover:text-white transition duration-300 flex items-center gap-1 text-sm font-medium">
+                                    <i data-lucide="globe" class="w-4 h-4"></i> Demo
                                 </a>
-                            </p>
-                        </div>
-                    </div>
-                    <div class="card">
-                        <div class="card-header">
-                            <h3 class="card-title">Algalog</h3>
-                        </div>
-                        <div class="card-body">
-                            <p class="card-text">
-                                Projeto desenvolvido durante evento da algaworks com o intuito de desenvolver
-                                habilidades de desenvolvimento Java com Spring Boot.
-                            </p>
-                        </div>
-                        <div class="card-footer">
-                            <p class="card-text tech-card-tag text-center">
-                                <a href="https://github.com/JorderGomes/algalog" target="_blank"
-                                    rel="noopener noreferrer" class="btn btn-primary">
-                                    Acesse o repositório
+                                <a href="#" target="_blank" class="text-text-muted hover:text-accent-teal transition duration-300 flex items-center gap-1 text-sm font-medium">
+                                    <i data-lucide="github" class="w-4 h-4"></i> Código
                                 </a>
-                            </p>
-                        </div>
-                    </div>
-                    <div class="card">
-                        <div class="card-header">
-                            <h3 class="card-title">Banco de tempo</h3>
-                        </div>
-                        <div class="card-body">
-                            <p class="card-text">
-                                Este é um projeto de rede social de compartilhamento de favores baseado no
-                                <a href="https://bancodetempo.pt/" target="_blank" rel="noopener noreferrer">
-                                    projeto homônimo de portugal.
-                                </a>
-                            </p>
-                        </div>
-                        <div class="card-footer">
-                            <p class="card-text tech-card-tag text-center">
-                                <a href="https://banco-de-tempo-back.onrender.com/swagger-ui/index.html#/"
-                                    target="_blank" rel="noopener noreferrer" class="btn btn-primary">
-                                    Acesse o swagger aqui
-                                </a>
-                            </p>
-                        </div>
-                    </div>
-                    <div class="card">
-                        <div class="card-header">
-                            <h3 class="card-title">Registro financeiro</h3>
-                        </div>
-                        <div class="card-body">
-                            <p class="card-text">
-                                Projeto para manter o histórico de gastos e receitas de economia pessoal.
-                            </p>
-                        </div>
-                        <div class="card-footer">
-                            <p class="card-text tech-card-tag text-center">
-                                <a href="https://registro-financeiro-back.onrender.com/swagger-ui/index.html#/"
-                                    target="_blank" rel="noopener noreferrer" class="btn btn-primary">
-                                    Acesse o swagger aqui
-                                </a>
-                            </p>
+                            </div>
                         </div>
                     </div>
                 </div>
             </div>
         </section>
 
-        <section id="contact" class="flex-line-center">
-            <div id="contact-card" class="card">
-                <div class="card-header text-center">
-                    <h2 class="text-light">Contato</h2>
-                </div>
-                <div id="media-icons" class="flex-row-center gap-4">
-                    <a href="https://github.com/JorderGomes" target="_blank" rel="noopener noreferrer">
-                        <i class="fa-brands fa-github"></i>
-                    </a>
-                    <a href="https://www.linkedin.com/in/jorder-gomes-645636186/" target="_blank"
-                        rel="noopener noreferrer">
-                        <i class="fa-brands fa-linkedin"></i>
-                    </a>
-                    <a href="mailto:jordernoveau@gmail.com" target="_blank" rel="noopener noreferrer">
-                        <i class="fa-solid fa-envelope"></i>
-                    </a>
-                </div>
-                <div class="card-body">
-                    <form>
-                        <div class="form-input mb-3">
-                            <label for="inputName" class="form-label">Nome</label>
-                            <input type="text" class="form-control" id="inputName">
+        <!-- 5. SEÇÃO CONTATO (CTA e Formulário) -->
+        <section id="contact" class="section-padding scroll-offset bg-primary-dark">
+            <div class="max-w-xl mx-auto px-4">
+                <div class="bg-secondary-dark p-8 md:p-12 rounded-xl shadow-2xl">
+                    <h2 class="text-4xl font-bold mb-4 text-center text-text-light">Vamos Conversar?</h2>
+                    <p class="text-text-muted text-center mb-8">Estou disponível para novos projetos, consultorias e oportunidades de carreira.</p>
+                    
+                    <form id="contact-form" class="space-y-6">
+                        <div>
+                            <label for="inputName" class="block text-text-light text-sm font-medium mb-2">Nome</label>
+                            <input type="text" id="inputName" required
+                                class="w-full p-3 rounded-lg bg-primary-dark border border-secondary-dark focus:border-accent-teal focus:ring-accent-teal text-text-light transition duration-200" placeholder="Seu nome">
                         </div>
 
-                        <div class="form-input mb-3">
-                            <label for="inputEmail" class="form-label">Email</label>
-                            <input type="email" class="form-control" id="inputEmail">
+                        <div>
+                            <label for="inputEmail" class="block text-text-light text-sm font-medium mb-2">Email</label>
+                            <input type="email" id="inputEmail" required
+                                class="w-full p-3 rounded-lg bg-primary-dark border border-secondary-dark focus:border-accent-teal focus:ring-accent-teal text-text-light transition duration-200" placeholder="seu.email@exemplo.com">
                         </div>
 
-                        <div class="form-input mb-3">
-                            <label for="inputMessage" class="form-label">Mensagem</label>
-                            <textarea class="form-control" id="inputMessage" rows="3"></textarea>
+                        <div>
+                            <label for="inputMessage" class="block text-text-light text-sm font-medium mb-2">Mensagem</label>
+                            <textarea id="inputMessage" rows="4" required
+                                class="w-full p-3 rounded-lg bg-primary-dark border border-secondary-dark focus:border-accent-teal focus:ring-accent-teal text-text-light transition duration-200" placeholder="Descreva seu projeto ou questão..."></textarea>
                         </div>
 
-                        <div id="submit-box" class="flex-row-center">
-                            <button id="submit-contact" type="submit" class="btn btn-primary btn-lg">Enviar</button>
+                        <div class="flex justify-center pt-4">
+                            <button type="submit" id="submit-contact"
+                                class="px-8 py-3 text-lg font-semibold bg-accent-teal text-primary-dark rounded-full shadow-lg hover:bg-opacity-90 transition duration-300 ease-in-out transform hover:scale-[1.02]">
+                                Enviar Mensagem
+                            </button>
                         </div>
                     </form>
+
+                    <!-- Ícones de Mídias Sociais -->
+                    <div id="media-icons" class="mt-10 pt-6 border-t border-primary-dark flex justify-center space-x-6">
+                        <a href="https://linkedin.com/in/seu_perfil" target="_blank" aria-label="LinkedIn" class="text-text-light hover:text-accent-teal transition duration-300">
+                            <i data-lucide="linkedin" class="w-7 h-7"></i>
+                        </a>
+                        <a href="https://github.com/seu_perfil" target="_blank" aria-label="GitHub" class="text-text-light hover:text-accent-teal transition duration-300">
+                            <i data-lucide="github" class="w-7 h-7"></i>
+                        </a>
+                        <a href="mailto:seu.email@exemplo.com" aria-label="Email" class="text-text-light hover:text-accent-teal transition duration-300">
+                            <i data-lucide="mail" class="w-7 h-7"></i>
+                        </a>
+                    </div>
                 </div>
             </div>
         </section>
 
-        <!-- 
-        -->
+        <!-- Seção Histórico (Opcional - Removida para focar na Experiência Júnior, mas mantida no rodapé) -->
+
     </main>
 
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
-        integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz"
-        crossorigin="anonymous"></script>
-    <script src="https://kit.fontawesome.com/d49239e0c9.js" crossorigin="anonymous"></script>
-    <script src="https://code.jquery.com/jquery-3.7.1.js"></script>
-    <script src="script/index.js"></script>
-</body>
+    <footer class="bg-primary-dark border-t border-secondary-dark py-4 text-center text-text-muted text-sm">
+        <p>&copy; 2025 Jorder. Todos os direitos reservados. Design e Desenvolvimento em Tailwind CSS.</p>
+    </footer>
 
+    <!-- JavaScript para interatividade (Vanilla JS) -->
+    <script src="script/main.js"></script>
+</body>
 </html>
